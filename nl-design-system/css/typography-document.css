@@ -1,0 +1,46 @@
+/**
+ * ==========================================================================
+ * NL Design System — Typography (Document layer)
+ * Version: 1.0.0-beta.1
+ * OPT-IN via nl-reset.css / nl.css / typography.css shim
+ *
+ * Global document type defaults only (body, bare headings, selection).
+ * Class utilities live in typography-utilities.css.
+ * Requires: variables.css
+ * ==========================================================================
+*/
+
+/* ==========================================================================
+   Document defaults
+   Base typographic rhythm for all NL projects.
+   ========================================================================== */
+
+body {
+  font-family: var(--nl-font-family-base);
+  font-size: var(--nl-font-size-md);
+  font-weight: var(--nl-font-weight-regular);
+  line-height: var(--nl-line-height-normal);
+  color: var(--nl-color-text);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Semantic heading normalization (minimal)
+   Unclassed headings inherit display family and heading color only.
+   Size and weight come from .type-h* classes when needed.
+   ========================================================================== */
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--nl-font-family-heading);
+  color: var(--nl-color-heading);
+}
+
+/* ==========================================================================
+   8. Selection
+   Text highlight when user selects content.
+   ========================================================================== */
+
+::selection {
+  background-color: var(--nl-color-primary);
+  color: var(--nl-color-surface);
+}

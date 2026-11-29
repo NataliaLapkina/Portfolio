@@ -1,7 +1,7 @@
 /**
  * ==========================================================================
  * NL Design System — Layout
- * Version: 0.5.0
+ * Version: 1.0.0-beta.1
  * Phase: 4 — Layout System
  *
  * Requires: variables.css (loaded first)
@@ -324,7 +324,9 @@
 /* ==========================================================================
    10. Responsive layout helpers
    Breakpoint-driven visibility, grid columns, stack direction, sidebar.
-   Uses --nl-breakpoint-* tokens from variables.css.
+   @media conditions use literal px — CSS custom properties are invalid in
+   media-query features. Values match --nl-breakpoint-* in variables.css:
+   sm 640px · md 768px · lg 1024px · xl 1280px.
    ========================================================================== */
 
 /* --- Grid column spans (12-column grid) --- */
@@ -385,7 +387,8 @@
 
 /* --- Container inline padding scale --- */
 
-@media (min-width: var(--nl-breakpoint-md)) {
+/* = --nl-breakpoint-md (768px) */
+@media (min-width: 768px) {
   .layout-container {
     padding-inline: var(--nl-space-6);
   }
@@ -407,7 +410,8 @@
   }
 }
 
-@media (min-width: var(--nl-breakpoint-lg)) {
+/* = --nl-breakpoint-lg (1024px) */
+@media (min-width: 1024px) {
   .layout-container {
     padding-inline: var(--nl-space-8);
   }
@@ -448,7 +452,8 @@
   }
 }
 
-@media (min-width: var(--nl-breakpoint-xl)) {
+/* = --nl-breakpoint-xl (1280px) */
+@media (min-width: 1280px) {
   .layout-u-hidden-until-xl {
     display: revert;
   }
@@ -458,7 +463,8 @@
   }
 }
 
-@media (max-width: calc(var(--nl-breakpoint-sm) - 1px)) {
+/* < --nl-breakpoint-sm (640px) → max-width: 639px */
+@media (max-width: 639px) {
   .layout-u-hidden-sm {
     display: none;
   }

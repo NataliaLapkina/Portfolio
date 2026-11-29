@@ -1,0 +1,50 @@
+/**
+ * ==========================================================================
+ * NL Design System — Legacy Token Aliases (OPT-IN)
+ * Version: 1.0.0-beta.1
+ * ==========================================================================
+ *
+ * Unprefixed compatibility aliases for older refs. Same computed values as
+ * canonical --nl-* tokens in variables.css.
+ *
+ * Included by: nl.css (full branded / Portfolio path)
+ * NOT included by safe entries: nl-tokens, nl-components, nl-foundation, nl-reset
+ *
+ * Requires: variables.css loaded first.
+ */
+
+:root {
+  /* Primitive — Neutral */
+  --neutral-0: var(--nl-neutral-0);
+  --neutral-50: var(--nl-neutral-50);
+  --neutral-100: var(--nl-neutral-100);
+  --neutral-200: var(--nl-neutral-200);
+  --neutral-300: var(--nl-neutral-300);
+  --neutral-400: var(--nl-neutral-400);
+  --neutral-500: var(--nl-neutral-500);
+  --neutral-600: var(--nl-neutral-600);
+  --neutral-700: var(--nl-neutral-700);
+  --neutral-800: var(--nl-neutral-800);
+  --neutral-900: var(--nl-neutral-900);
+
+  /* Primitive — Brand */
+  --brand-50: var(--nl-brand-50);
+  --brand-100: var(--nl-brand-100);
+  --brand-200: var(--nl-brand-200);
+  --brand-300: var(--nl-brand-300);
+  --brand-400: var(--nl-brand-400);
+  --brand-500: var(--nl-brand-500);
+  --brand-600: var(--nl-brand-600);
+  --brand-700: var(--nl-brand-700);
+  --brand-800: var(--nl-brand-800);
+  --brand-900: var(--nl-brand-900);
+
+  /* Line heights */
+  --line-height-tight: var(--nl-line-height-tight);
+  --line-height-normal: var(--nl-line-height-normal);
+  --line-height-relaxed: var(--nl-line-height-relaxed);
+
+  /* Borders */
+  --border-width: var(--nl-border-width);
+  --border-color: var(--nl-border-color);
+}
