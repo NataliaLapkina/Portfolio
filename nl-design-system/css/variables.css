@@ -3,12 +3,13 @@
  * NL Design System — Design Tokens
  * Brand: Natalia Lapkina — AI & Digital Products
  * Phase: 1 — Foundation & Semantic Tokens
- * Version: 0.9.1
+ * Version: 1.0.0-beta.1
  * ==========================================================================
  *
  * All tokens are defined as CSS Custom Properties on :root.
- * Semantic tokens reference Foundation tokens only (Neutral + Brand).
- * Namespace: all public tokens use the --nl- prefix (v0.9.0).
+ * Semantic tokens reference Foundation tokens only (--nl-neutral-* / --nl-brand-*).
+ * Namespace: all public tokens use the --nl- prefix.
+ * Legacy unprefixed aliases: variables-legacy-aliases.css (opt-in via nl.css).
  *
  * Usage (future projects):
  *   color: var(--nl-color-text);
@@ -17,39 +18,39 @@
 
 :root {
   /* ==========================================================
-     Foundation Colors — Neutral
+     Foundation Colors — Neutral (canonical --nl-neutral-*)
      Warm editorial gray scale. Calm, premium, readable on light UI.
      Steps: 0 (white) → 900 (near-black text).
      ========================================================== */
 
-  --neutral-0: #ffffff;   /* Pure surface / cards on tinted backgrounds */
-  --neutral-50: #f6f4ef;  /* Page background — warm studio tone */
-  --neutral-100: #eeebe4; /* Subtle fills, alternate surfaces */
-  --neutral-200: #ddd9d0; /* Borders, dividers (light) */
-  --neutral-300: #c4c0b6; /* Disabled borders, placeholders */
-  --neutral-400: #9c9c96; /* Muted icons, tertiary text */
-  --neutral-500: #7a7a74; /* Secondary labels */
-  --neutral-600: #5c5c58; /* Secondary body text */
-  --neutral-700: #3d3d3a; /* Strong secondary headings */
-  --neutral-800: #2a2a28; /* Dark surfaces (future dark mode base) */
-  --neutral-900: #1a1a18; /* Primary text, headings */
+  --nl-neutral-0: #ffffff;   /* Pure surface / cards on tinted backgrounds */
+  --nl-neutral-50: #f6f4ef;  /* Page background — warm studio tone */
+  --nl-neutral-100: #eeebe4; /* Subtle fills, alternate surfaces */
+  --nl-neutral-200: #ddd9d0; /* Borders, dividers (light) */
+  --nl-neutral-300: #c4c0b6; /* Disabled borders, placeholders */
+  --nl-neutral-400: #9c9c96; /* Muted icons, tertiary text */
+  --nl-neutral-500: #7a7a74; /* Secondary labels */
+  --nl-neutral-600: #5c5c58; /* Secondary body text */
+  --nl-neutral-700: #3d3d3a; /* Strong secondary headings */
+  --nl-neutral-800: #2a2a28; /* Dark surfaces (future dark mode base) */
+  --nl-neutral-900: #1a1a18; /* Primary text, headings */
 
   /* ==========================================================
-     Foundation Colors — Brand
+     Foundation Colors — Brand (canonical --nl-brand-*)
      Teal family: AI, trust, technology without cold corporate blue.
-     brand-600 is the primary action color for NL products.
+     --nl-brand-600 is the primary brand step; semantic primary uses darker steps for AA.
      ========================================================== */
 
-  --brand-50: #f0fdfa;   /* Soft tint backgrounds, badges */
-  --brand-100: #ccfbf1;  /* Hover fills, highlight zones */
-  --brand-200: #99f6e4;  /* Decorative accents, charts */
-  --brand-300: #5eead4;  /* Light accents, focus rings (soft) */
-  --brand-400: #2dd4bf;  /* Interactive secondary, warnings (attention) */
-  --brand-500: #14b8a6;  /* Links hover, gradient mid-tone */
-  --brand-600: #0d9488;  /* Primary brand — buttons, links, key UI */
-  --brand-700: #0f766e;  /* Primary hover, pressed states */
-  --brand-800: #115e59;  /* Deep accent, strong emphasis */
-  --brand-900: #134e4a;  /* Darkest brand — hero overlays, danger tone */
+  --nl-brand-50: #f0fdfa;   /* Soft tint backgrounds, badges */
+  --nl-brand-100: #ccfbf1;  /* Hover fills, highlight zones */
+  --nl-brand-200: #99f6e4;  /* Decorative accents, charts */
+  --nl-brand-300: #5eead4;  /* Light accents, focus rings (soft) */
+  --nl-brand-400: #2dd4bf;  /* Interactive secondary, warnings (attention) */
+  --nl-brand-500: #14b8a6;  /* Links hover, gradient mid-tone */
+  --nl-brand-600: #0d9488;  /* Primary brand — buttons, links, key UI */
+  --nl-brand-700: #0f766e;  /* Primary hover, pressed states */
+  --nl-brand-800: #115e59;  /* Deep accent, strong emphasis */
+  --nl-brand-900: #134e4a;  /* Darkest brand — hero overlays, danger tone */
 
   /* ==========================================================
      Semantic Colors
@@ -57,28 +58,33 @@
      ========================================================== */
 
   /* Surfaces */
-  --nl-color-background: var(--neutral-50);      /* Main page canvas */
-  --nl-color-surface: var(--neutral-0);          /* Cards, panels, modals */
-  --nl-color-surface-alt: var(--neutral-100);    /* Band sections, inset areas */
+  --nl-color-background: var(--nl-neutral-50);      /* Main page canvas */
+  --nl-color-surface: var(--nl-neutral-0);          /* Cards, panels, modals */
+  --nl-color-surface-alt: var(--nl-neutral-100);    /* Band sections, inset areas */
 
   /* Text */
-  --nl-color-text: var(--neutral-900);           /* Body copy */
-  --nl-color-text-secondary: var(--neutral-600);   /* Supporting text, captions */
-  --nl-color-heading: var(--neutral-900);        /* H1–H6, display type */
+  --nl-color-text: var(--nl-neutral-900);           /* Body copy */
+  --nl-color-text-secondary: var(--nl-neutral-600);   /* Supporting text, captions */
+  --nl-color-heading: var(--nl-neutral-900);        /* H1–H6, display type */
 
   /* Structure */
-  --nl-color-border: var(--neutral-200);         /* Default component borders */
-  --nl-color-divider: var(--neutral-200);        /* Horizontal rules, separators */
+  --nl-color-border: var(--nl-neutral-200);         /* Default component borders */
+  --nl-color-divider: var(--nl-neutral-200);        /* Horizontal rules, separators */
 
-  /* Interactive */
-  --nl-color-primary: var(--brand-600);          /* Primary CTA, key actions */
-  --nl-color-primary-hover: var(--brand-700);    /* Primary hover / active */
-  --nl-color-link: var(--brand-600);             /* Inline links */
+  /* Interactive
+     Primary/link use darker brand steps so white-on-primary and
+     primary-on-surface text meet WCAG AA (≥ 4.5:1). Brand-scale hex
+     values themselves are unchanged. */
+  --nl-color-primary: var(--nl-brand-700);          /* Primary CTA, key actions — AA text */
+  --nl-color-primary-hover: var(--nl-brand-800);    /* Primary hover / active */
+  --nl-color-link: var(--nl-brand-700);             /* Inline links — AA on surface/bg */
 
-  /* Feedback (mapped to Brand until dedicated accent scale in Phase 2) */
-  --nl-color-success: var(--brand-600);          /* Success — aligned with brand trust */
-  --nl-color-warning: var(--brand-400);          /* Warning — lighter brand attention */
-  --nl-color-danger: var(--brand-900);           /* Critical — deep brand contrast */
+  /* Feedback — functional semantic colors (independent of brand-scale).
+     Success ≠ primary. Warning ≠ brand accent. Danger keeps deep brand
+     for critical actions with AA contrast on surface. */
+  --nl-color-success: #047857;                   /* Functional green — AA on white/surface */
+  --nl-color-warning: #b45309;                   /* Functional amber — AA on white/surface */
+  --nl-color-danger: var(--nl-brand-900);           /* Critical — deep brand contrast */
 
   /* ==========================================================
      Typography — Font Families
@@ -114,11 +120,13 @@
 
   /* ==========================================================
      Typography — Line Heights
+     Public API: --nl-line-height-*.
+     Legacy unprefixed aliases live in variables-legacy-aliases.css (opt-in).
      ========================================================== */
 
-  --line-height-tight: 1.15;    /* Headings, display lines */
-  --line-height-normal: 1.6;  /* Body text default */
-  --line-height-relaxed: 1.8; /* Long-form, editorial blocks */
+  --nl-line-height-tight: 1.15;    /* Headings, display lines */
+  --nl-line-height-normal: 1.6;  /* Body text default */
+  --nl-line-height-relaxed: 1.8; /* Long-form, editorial blocks */
 
   /* ==========================================================
      Spacing — 8-Point Grid
@@ -151,10 +159,12 @@
 
   /* ==========================================================
      Borders
+     Public API: --nl-border-*.
+     Legacy unprefixed aliases live in variables-legacy-aliases.css (opt-in).
      ========================================================== */
 
-  --border-width: 1px;
-  --border-color: var(--nl-color-border);
+  --nl-border-width: 1px;
+  --nl-border-color: var(--nl-color-border);
 
   /* ==========================================================
      Shadows
@@ -257,9 +267,14 @@
     box-shadow var(--nl-duration-normal) var(--nl-ease-standard),
     color var(--nl-duration-fast) var(--nl-ease-standard);
 
-  /* Focus ring — color and width for :focus-visible */
-  --nl-btn-focus-ring: var(--nl-color-primary);
-  --nl-btn-focus-ring-width: 2px;
+  /* Focus ring — color and width for :focus-visible.
+     Button tokens alias foundation so Card/Badge can share the same
+     computed values without depending on --nl-btn-*. */
+  --nl-focus-ring-color: var(--nl-color-primary);
+  --nl-focus-ring-width: 2px;
+
+  --nl-btn-focus-ring: var(--nl-focus-ring-color);
+  --nl-btn-focus-ring-width: var(--nl-focus-ring-width);
 
   /* ==========================================================
      Component Tokens — Card
@@ -279,7 +294,7 @@
 
   /* Shape, border, elevation */
   --nl-card-radius: var(--nl-radius-lg);
-  --nl-card-border-width: var(--border-width);
+  --nl-card-border-width: var(--nl-border-width);
   --nl-card-shadow: var(--nl-shadow-sm);
   --nl-card-shadow-hover: var(--nl-shadow-md);
 
@@ -287,7 +302,12 @@
   --nl-card-transition:
     box-shadow var(--nl-duration-normal) var(--nl-ease-standard),
     border-color var(--nl-duration-fast) var(--nl-ease-standard),
-    background-color var(--nl-duration-fast) var(--nl-ease-standard);
+    background-color var(--nl-duration-fast) var(--nl-ease-standard),
+    transform var(--nl-duration-normal) var(--nl-ease-standard);
+
+  /* Focus ring — shared foundation values (not --nl-btn-*) */
+  --nl-card-focus-ring: var(--nl-focus-ring-color);
+  --nl-card-focus-ring-width: var(--nl-focus-ring-width);
 
   /* ==========================================================
      Component Tokens — Badge
@@ -317,7 +337,7 @@
   --nl-badge-radius: var(--nl-radius-sm);
 
   /* Border */
-  --nl-badge-border-width: var(--border-width);
+  --nl-badge-border-width: var(--nl-border-width);
 
   /* Dot */
   --nl-badge-dot-size: 6px;
@@ -332,20 +352,24 @@
   --nl-badge-neutral-bg: var(--nl-color-surface-alt);
   --nl-badge-neutral-fg: var(--nl-color-text-secondary);
 
-  /* Semantic aliases — primary */
-  --nl-badge-primary-bg: var(--brand-50);
+  /* Semantic aliases — primary (fg inherits AA primary; soft brand tint bg) */
+  --nl-badge-primary-bg: var(--nl-brand-50);
   --nl-badge-primary-fg: var(--nl-color-primary);
 
-  /* Semantic aliases — success */
-  --nl-badge-success-bg: var(--brand-50);
+  /* Semantic aliases — secondary (spec Badge.md) */
+  --nl-badge-secondary-bg: var(--nl-color-surface);
+  --nl-badge-secondary-fg: var(--nl-color-text);
+
+  /* Semantic aliases — success (functional green pair, not brand tint) */
+  --nl-badge-success-bg: #f0fdf4;
   --nl-badge-success-fg: var(--nl-color-success);
 
-  /* Semantic aliases — warning */
-  --nl-badge-warning-bg: var(--brand-100);
+  /* Semantic aliases — warning (functional amber pair, not brand tint) */
+  --nl-badge-warning-bg: #fffbeb;
   --nl-badge-warning-fg: var(--nl-color-warning);
 
   /* Semantic aliases — danger */
-  --nl-badge-danger-bg: var(--neutral-100);
+  --nl-badge-danger-bg: var(--nl-neutral-100);
   --nl-badge-danger-fg: var(--nl-color-danger);
 
   /* Semantic aliases — outline */

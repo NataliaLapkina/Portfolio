@@ -1,0 +1,24 @@
+/**
+ * ==========================================================================
+ * NL Design System — Entry: Full stack (branded / Portfolio)
+ * Version: 1.0.0-beta.1
+ * ==========================================================================
+ *
+ * Standalone bundle — do NOT also link nl-tokens / nl-components /
+ * nl-foundation / nl-reset (would duplicate source layers).
+ *
+ * Import order (source layers only):
+ *   variables → legacy aliases → reset → typography-document
+ *   → typography-utilities → layout → components
+ *
+ * After this file, project styles (e.g. style.css) may override.
+ * ==========================================================================
+ */
+
+@import url("./variables.css");
+@import url("./variables-legacy-aliases.css");
+@import url("./reset.css");
+@import url("./typography-document.css");
+@import url("./typography-utilities.css");
+@import url("./layout.css");
+@import url("./components.css");

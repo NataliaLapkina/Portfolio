@@ -1,0 +1,30 @@
+{
+  "NL_DS_VERSION": "1.0.0-beta.1",
+  "NL_DS_COMMIT": "200b172d685288d61d1a5d3d7d409ee7c12d0900",
+  "canonicalRepo": "NataliaLapkina/NL-Design-System",
+  "entry": "css/nl.css",
+  "exportManifest": [
+    "css/nl.css",
+    "css/variables.css",
+    "css/variables-legacy-aliases.css",
+    "css/reset.css",
+    "css/typography-document.css",
+    "css/typography-utilities.css",
+    "css/layout.css",
+    "css/components.css",
+    "LICENSE.md",
+    "docs/release/LICENSE.md"
+  ],
+  "checksums": {
+    "css/nl.css": "be42cb35a41c2c65791514532a762eb9c381bbc58d4e02dbfd517d4428fb3caf",
+    "css/variables.css": "b54ee9ff1e6b3369e4243d37c3da3cfaaed521a8646b03073583af55311d77ab",
+    "css/variables-legacy-aliases.css": "a55216b590bce4eddfc888938a52de02f278bb4456868f77b055dcac324a345c",
+    "css/reset.css": "b87ea465c642ac5319409b18d5aa06e90ef5d35351611345945abdbb394e41ed",
+    "css/typography-document.css": "50285f911d686717b5714908d3f867d8e1094d275fad00180387f006a0ed746c",
+    "css/typography-utilities.css": "b58f36b41f4825a32bc37689cf69719418571a2ef3e74c7138cb9327eb92a712",
+    "css/layout.css": "dbfc981c1b8f87d82f635b1e50d0c403869b9715aa2c3a47987f8ca2bb971fe5",
+    "css/components.css": "70ed9b9bf2b292a0e1c43057cebf3154634a2d8b46e10bff2cc00c25f2278ab0",
+    "LICENSE.md": "851452fc7be2fe174e22ded0704ac7a96ff2d1413cccb37a651960409fd353e8",
+    "docs/release/LICENSE.md": "f2de98841338da338e615190871eb9cb3c0e1f044819ce0e8053f32bdfb63167"
+  }
+}

@@ -1,11 +1,12 @@
 /**
  * ==========================================================================
  * NL Design System — Components
- * Version: 0.9.0
- * IC-001 — Button (complete)
+ * Version: 1.0.0-beta.1
+ * IC-001 Button · IC-002 Card · IC-003 Badge (beta)
  *
- * Requires: variables.css, reset.css, typography.css, layout.css
- * Spec: docs/components/Button.md
+ * Requires: tokens (--nl-*) already loaded (nl-tokens.css or via nl.css).
+ * Reset / document typography not required for component classes.
+ * Specs: docs/components/{Button,Card,Badge}.md
  * ==========================================================================
  */
 
@@ -21,10 +22,13 @@
   gap: var(--nl-btn-gap);
   min-block-size: var(--nl-btn-height-md);
   padding-inline: var(--nl-btn-padding-inline-md);
-  border: var(--border-width) solid transparent;
+  border: var(--nl-border-width) solid transparent;
   border-radius: var(--nl-btn-radius);
+  font-family: inherit;
+  font-size: inherit;
   font-weight: var(--nl-btn-font-weight);
-  transition: var(--nl-btn-transition);
+  transition: var(--nl-btn-transition),
+    transform var(--nl-duration-fast) var(--nl-ease-standard);
   cursor: pointer;
   user-select: none;
   text-decoration: none;
@@ -44,6 +48,36 @@
 
 .nl-btn[aria-busy="true"] {
   cursor: progress;
+}
+
+/* :active — brief press; excluded for disabled / aria-disabled */
+.nl-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+.nl-btn--primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--nl-brand-900);
+}
+
+.nl-btn--secondary:active:not(:disabled):not([aria-disabled="true"]),
+.nl-btn--ghost:active:not(:disabled):not([aria-disabled="true"]),
+.nl-btn--outline:active:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--nl-color-surface-alt);
+}
+
+.nl-btn--danger:active:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(0.9);
+}
+
+.nl-btn--link:active:not(:disabled):not([aria-disabled="true"]) {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -135,6 +169,8 @@
   padding-inline: var(--nl-btn-padding-inline-lg);
 }
 
+/* --full is the spec name (Button.md); --block kept as synonym */
+.nl-btn--full,
 .nl-btn--block {
   inline-size: 100%;
 }
@@ -172,7 +208,7 @@
   inline-size: var(--nl-btn-icon-size);
   block-size: var(--nl-btn-icon-size);
   border-radius: var(--nl-radius-pill);
-  border: var(--border-width) solid currentColor;
+  border: var(--nl-border-width) solid currentColor;
   border-block-start-color: transparent;
   display: none;
   flex: 0 0 auto;
@@ -249,6 +285,17 @@
   margin: 0;
 }
 
+/* Eyebrow — category/status label; tokens mirror .type-eyebrow */
+.nl-card__eyebrow {
+  margin: 0;
+  font-family: var(--nl-font-family-base);
+  font-size: var(--nl-font-size-xs);
+  font-weight: var(--nl-font-weight-semibold);
+  line-height: var(--nl-line-height-normal);
+  color: var(--nl-color-primary);
+  text-transform: uppercase;
+}
+
 /* --------------------------------------------------------------------------
    IC-002 — Card Variants
    Visual modifiers — compose with .nl-card base class.
@@ -275,6 +322,8 @@
 
 .nl-card--interactive {
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 @media (hover: hover) {
@@ -284,9 +333,21 @@
   }
 }
 
+.nl-card--interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--nl-card-shadow);
+}
+
 .nl-card--interactive:focus-visible {
-  outline: var(--nl-btn-focus-ring-width) solid var(--nl-btn-focus-ring);
+  outline: var(--nl-card-focus-ring-width) solid var(--nl-card-focus-ring);
   outline-offset: var(--nl-space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-card--interactive:hover,
+  .nl-card--interactive:active {
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -401,6 +462,12 @@
   color: var(--nl-badge-primary-fg);
 }
 
+.nl-badge--secondary {
+  background: var(--nl-badge-secondary-bg);
+  color: var(--nl-badge-secondary-fg);
+  border-color: var(--nl-color-border);
+}
+
 .nl-badge--success {
   background: var(--nl-badge-success-bg);
   color: var(--nl-badge-success-fg);
@@ -447,4 +514,42 @@
   min-block-size: var(--nl-badge-height-lg);
   padding-inline: var(--nl-badge-padding-inline-lg);
   font-size: var(--nl-badge-font-size-md);
+}
+
+/* --------------------------------------------------------------------------
+   IC-003 — Badge States & interactive (opt-in)
+   Decorative badges stay non-interactive. Interactive mode requires
+   native <a>/<button> + .nl-badge--interactive; selected/disabled use
+   ARIA + modifiers — CSS only provides visual cues, not full disable logic.
+   -------------------------------------------------------------------------- */
+
+.nl-badge--selected,
+.nl-badge[aria-pressed="true"] {
+  border-color: var(--nl-color-primary);
+  box-shadow: inset 0 0 0 var(--nl-border-width) var(--nl-color-primary);
+}
+
+.nl-badge[aria-disabled="true"] {
+  opacity: 0.6;
+  color: var(--nl-color-text-secondary);
+}
+
+.nl-badge--interactive {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nl-badge--interactive:focus-visible {
+  outline: var(--nl-focus-ring-width) solid var(--nl-focus-ring-color);
+  outline-offset: var(--nl-space-1);
+}
+
+@media (hover: hover) {
+  .nl-badge--interactive:hover:not([aria-disabled="true"]) {
+    background-color: var(--nl-color-surface-alt);
+  }
+}
+
+.nl-badge--interactive[aria-disabled="true"] {
+  cursor: not-allowed;
 }

@@ -1,40 +1,14 @@
 /**
  * ==========================================================================
- * NL Design System — Typography
- * Version: 0.4.0
- * Phase: 3 — Type System
+ * NL Design System — Typography (Utilities)
+ * Version: 1.0.0-beta.1
+ * Safe class-based layer (.type-*)
  *
- * Requires: variables.css (loaded first), reset.css (loaded before this file)
- *
- * Usage: apply utility classes (.type-h1, .type-lead, …) instead of
- * styling raw h1–h6. Semantic headings receive minimal normalization only.
+ * Included by: nl-foundation.css, nl.css, typography.css shim
+ * Does NOT style bare body/headings.
+ * Requires: variables.css
  * ==========================================================================
  */
-
-/* ==========================================================================
-   Document defaults
-   Base typographic rhythm for all NL projects.
-   ========================================================================== */
-
-body {
-  font-family: var(--nl-font-family-base);
-  font-size: var(--nl-font-size-md);
-  font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-normal);
-  color: var(--nl-color-text);
-  text-wrap: pretty;
-}
-
-/* ==========================================================================
-   Semantic heading normalization (minimal)
-   Unclassed headings inherit display family and heading color only.
-   Size and weight come from .type-h* classes when needed.
-   ========================================================================== */
-
-:is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--nl-font-family-heading);
-  color: var(--nl-color-heading);
-}
 
 /* ==========================================================================
    1. Display classes
@@ -45,7 +19,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-4xl);
   font-weight: var(--nl-font-weight-bold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
   text-wrap: balance;
 }
@@ -67,7 +41,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-5xl);
   font-weight: var(--nl-font-weight-bold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
   text-wrap: balance;
 }
@@ -76,7 +50,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-4xl);
   font-weight: var(--nl-font-weight-bold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
   text-wrap: balance;
 }
@@ -85,7 +59,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-3xl);
   font-weight: var(--nl-font-weight-bold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
   text-wrap: balance;
 }
@@ -94,7 +68,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-2xl);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
   text-wrap: balance;
 }
@@ -103,7 +77,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-xl);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--line-height-tight);
+  line-height: var(--nl-line-height-tight);
   color: var(--nl-color-heading);
 }
 
@@ -111,7 +85,7 @@ body {
   font-family: var(--nl-font-family-heading);
   font-size: var(--nl-font-size-md);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
   color: var(--nl-color-heading);
 }
 
@@ -124,19 +98,19 @@ body {
   font-family: var(--nl-font-family-base);
   font-size: var(--nl-font-size-md);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
   color: var(--nl-color-text);
   text-wrap: pretty;
 }
 
 .type-body--sm {
   font-size: var(--nl-font-size-sm);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
 }
 
 .type-body--lg {
   font-size: var(--nl-font-size-lg);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--nl-line-height-relaxed);
 }
 
 /* ==========================================================================
@@ -148,7 +122,7 @@ body {
   font-family: var(--nl-font-family-base);
   font-size: var(--nl-font-size-lg);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--nl-line-height-relaxed);
   color: var(--nl-color-text-secondary);
   text-wrap: pretty;
   max-inline-size: var(--nl-container-md);
@@ -163,7 +137,7 @@ body {
   font-family: var(--nl-font-family-base);
   font-size: var(--nl-font-size-sm);
   font-weight: var(--nl-font-weight-medium);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
   color: var(--nl-color-text-secondary);
 }
 
@@ -180,7 +154,7 @@ body {
   font-family: var(--nl-font-family-base);
   font-size: var(--nl-font-size-xs);
   font-weight: var(--nl-font-weight-semibold);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
   color: var(--nl-color-primary);
   text-transform: uppercase;
 }
@@ -245,33 +219,23 @@ body {
 }
 
 .type-prose a:focus-visible {
-  outline: var(--border-width) solid var(--nl-color-primary);
+  outline: var(--nl-border-width) solid var(--nl-color-primary);
   outline-offset: var(--nl-space-1);
 }
 
 /* ==========================================================================
-   8. Selection
-   Text highlight when user selects content.
-   ========================================================================== */
-
-::selection {
-  background-color: var(--nl-color-primary);
-  color: var(--nl-color-surface);
-}
-
-/* ==========================================================================
-   9. Blockquote
+   8. Blockquote
    Pull quotes and citations — editorial inset border.
    ========================================================================== */
 
 .type-blockquote {
   margin-inline: 0;
   padding-inline-start: var(--nl-space-4);
-  border-inline-start: var(--border-width) solid var(--nl-color-divider);
+  border-inline-start: var(--nl-border-width) solid var(--nl-color-divider);
   font-family: var(--nl-font-family-base);
   font-size: var(--nl-font-size-lg);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--nl-line-height-relaxed);
   color: var(--nl-color-text-secondary);
   text-wrap: pretty;
 }
@@ -285,7 +249,7 @@ body {
 }
 
 /* ==========================================================================
-   10. Code
+   9. Code
    Inline and block code — monospace generic family (no mono token in v0.2).
    ========================================================================== */
 
@@ -293,7 +257,7 @@ body {
   font-family: monospace;
   font-size: var(--nl-font-size-sm);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-normal);
+  line-height: var(--nl-line-height-normal);
   color: var(--nl-color-text);
   background-color: var(--nl-color-surface-alt);
   padding-inline: var(--nl-space-2);
@@ -305,12 +269,12 @@ body {
   font-family: monospace;
   font-size: var(--nl-font-size-sm);
   font-weight: var(--nl-font-weight-regular);
-  line-height: var(--line-height-relaxed);
+  line-height: var(--nl-line-height-relaxed);
   color: var(--nl-color-text);
   background-color: var(--nl-color-surface-alt);
   padding: var(--nl-space-4);
   border-radius: var(--nl-radius-sm);
-  border: var(--border-width) solid var(--nl-color-border);
+  border: var(--nl-border-width) solid var(--nl-color-border);
   overflow-x: auto;
   text-wrap: pretty;
 }
@@ -322,12 +286,15 @@ body {
 }
 
 /* ==========================================================================
-   11. Responsive typography
+   10. Responsive typography
    Scale display and top headings up from tablet → desktop.
-   Breakpoints reference tokens from variables.css.
+   @media conditions use literal px — CSS custom properties are invalid in
+   media-query features. Values match --nl-breakpoint-* in variables.css:
+   md 768px · lg 1024px.
    ========================================================================== */
 
-@media (min-width: var(--nl-breakpoint-md)) {
+/* = --nl-breakpoint-md (768px) */
+@media (min-width: 768px) {
   .type-display {
     font-size: var(--nl-font-size-5xl);
   }
@@ -345,7 +312,8 @@ body {
   }
 }
 
-@media (min-width: var(--nl-breakpoint-lg)) {
+/* = --nl-breakpoint-lg (1024px) */
+@media (min-width: 1024px) {
   .type-lead {
     font-size: var(--nl-font-size-xl);
   }
