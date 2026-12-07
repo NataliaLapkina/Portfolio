@@ -1,6 +1,6 @@
 {
-  "NL_DS_VERSION": "1.0.0-beta.1",
-  "NL_DS_COMMIT": "200b172d685288d61d1a5d3d7d409ee7c12d0900",
+  "NL_DS_VERSION": "1.0.0-beta.2",
+  "NL_DS_COMMIT": "19c8c6b456bc9c691f3c3373886ff9ab5aff0253",
   "canonicalRepo": "NataliaLapkina/NL-Design-System",
   "entry": "css/nl.css",
   "exportManifest": [
@@ -23,7 +23,7 @@
     "css/typography-document.css": "50285f911d686717b5714908d3f867d8e1094d275fad00180387f006a0ed746c",
     "css/typography-utilities.css": "b58f36b41f4825a32bc37689cf69719418571a2ef3e74c7138cb9327eb92a712",
     "css/layout.css": "dbfc981c1b8f87d82f635b1e50d0c403869b9715aa2c3a47987f8ca2bb971fe5",
-    "css/components.css": "70ed9b9bf2b292a0e1c43057cebf3154634a2d8b46e10bff2cc00c25f2278ab0",
+    "css/components.css": "b0c4d0c6d8708c3f7190b6ce895e113c8a7ecc6b40e298cfe85f92ec858948d8",
     "LICENSE.md": "851452fc7be2fe174e22ded0704ac7a96ff2d1413cccb37a651960409fd353e8",
     "docs/release/LICENSE.md": "f2de98841338da338e615190871eb9cb3c0e1f044819ce0e8053f32bdfb63167"
   }

@@ -15,15 +15,23 @@
    Structural shell only — variants added in later phases.
    -------------------------------------------------------------------------- */
 
+/*
+ * Layout-safe reflow (QA-018 Alternative C): constrain within available
+ * container width; unbroken / long labels wrap. Short labels retain shipped
+ * min-block-size heights. No truncate / ellipsis / overflow:hidden.
+ */
 .nl-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--nl-btn-gap);
   min-block-size: var(--nl-btn-height-md);
+  max-inline-size: 100%;
+  min-inline-size: 0;
   padding-inline: var(--nl-btn-padding-inline-md);
   border: var(--nl-border-width) solid transparent;
   border-radius: var(--nl-btn-radius);
+  box-sizing: border-box;
   font-family: inherit;
   font-size: inherit;
   font-weight: var(--nl-btn-font-weight);
@@ -42,8 +50,15 @@
 .nl-btn:disabled,
 .nl-btn[aria-disabled="true"] {
   cursor: not-allowed;
-  pointer-events: none;
   opacity: 0.6;
+}
+
+.nl-btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.nl-btn:disabled {
+  pointer-events: auto;
 }
 
 .nl-btn[aria-busy="true"] {
@@ -185,8 +200,12 @@
    -------------------------------------------------------------------------- */
 
 .nl-btn__label {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
 }
 
 .nl-btn__icon {
@@ -400,9 +419,76 @@
   border-color: var(--nl-color-primary);
 }
 
+/*
+ * Disabled — visual mute without parent opacity wash (QA-013).
+ * Informational text stays on existing AA text tokens over surface-alt.
+ * pointer-events: none blocks pointer only; keyboard-safe disabled
+ * interactive cards require non-activatable markup (see Card.md).
+ */
 .nl-card--disabled {
-  opacity: 0.6;
   pointer-events: none;
+  cursor: default;
+  background: var(--nl-color-surface-alt);
+  border-color: var(--nl-neutral-300);
+  box-shadow: none;
+  color: var(--nl-color-text);
+  opacity: 1;
+  transform: none;
+}
+
+.nl-card--disabled .nl-card__title,
+.nl-card--disabled .nl-card__description,
+.nl-card--disabled .nl-card__meta {
+  color: inherit;
+}
+
+.nl-card--disabled .nl-card__description.type-text-secondary,
+.nl-card--disabled .type-text-secondary {
+  color: var(--nl-color-text-secondary);
+}
+
+.nl-card--disabled .nl-card__eyebrow {
+  color: var(--nl-color-primary);
+}
+
+/* Variant / state precedence when combined with disabled */
+.nl-card--elevated.nl-card--disabled,
+.nl-card--outlined.nl-card--disabled,
+.nl-card--filled.nl-card--disabled,
+.nl-card--ghost.nl-card--disabled {
+  background: var(--nl-color-surface-alt);
+  border-color: var(--nl-neutral-300);
+  box-shadow: none;
+}
+
+.nl-card--selected.nl-card--disabled {
+  border-color: var(--nl-neutral-300);
+}
+
+.nl-card--loading.nl-card--disabled {
+  cursor: default;
+}
+
+.nl-card--interactive.nl-card--disabled {
+  cursor: not-allowed;
+  text-decoration: none;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .nl-card--interactive.nl-card--disabled:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.nl-card--interactive.nl-card--disabled:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.nl-card--interactive.nl-card--disabled:focus-visible {
+  outline: none;
 }
 
 .nl-card--loading {
@@ -414,19 +500,27 @@
    Spec: docs/components/Badge.md
    -------------------------------------------------------------------------- */
 
+/*
+ * Layout-safe reflow (QA-001): wrap within the available container width.
+ * Short labels stay single-line; long / unbroken strings wrap — no nowrap wash,
+ * no default ellipsis, no overflow:hidden clipping substitute.
+ */
 .nl-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--nl-badge-gap);
   min-block-size: var(--nl-badge-height-md);
+  max-inline-size: 100%;
+  min-inline-size: 0;
   padding-inline: var(--nl-badge-padding-inline-md);
   border: var(--nl-badge-border-width) solid transparent;
   border-radius: var(--nl-badge-radius);
   font-size: var(--nl-badge-font-size-md);
   font-weight: var(--nl-badge-font-weight);
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
   transition: var(--nl-badge-transition);
 }
 
@@ -446,6 +540,9 @@
 
 .nl-badge__label {
   display: inline-block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* --------------------------------------------------------------------------
@@ -552,4 +649,21 @@
 
 .nl-badge--interactive[aria-disabled="true"] {
   cursor: not-allowed;
+}
+
+.nl-badge--interactive:disabled {
+  opacity: 0.6;
+  color: var(--nl-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.nl-disabled-ready .nl-btn[aria-disabled="true"]:not(:disabled),
+.nl-disabled-ready a.nl-btn[aria-disabled="true"],
+.nl-disabled-ready .nl-badge--interactive[aria-disabled="true"]:not(:disabled) {
+  pointer-events: auto;
+}
+
+.nl-badge--sm.nl-badge--interactive {
+  min-block-size: 24px;
+  min-inline-size: 24px;
 }
